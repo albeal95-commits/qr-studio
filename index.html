@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>استوديو QR Code المجاني — يمن جرافيكس للتصميم والاعلان</title>
+  <style>
+    :root {
+      --cyan: #14a9e0;
+      --cyan-dark: #0b84b3;
+      --gold: #f0ad14;
+      --gold-dark: #cf9106;
+      --burgundy: #9c153b;
+      --bg: #f4f8fb;
+      --card: #ffffff;
+      --border: #dce6ef;
+      --text: #162230;
+      --muted: #58697d;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 20px;
+      font-family: Tahoma, Arial, sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(20, 169, 224, 0.08), transparent 36%),
+        radial-gradient(circle at bottom left, rgba(240, 173, 20, 0.09), transparent 36%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .container {
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* بانر المبادرة والهوية في الأعلى */
+    .brand-banner {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--cyan);
+      border-radius: 18px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 26px rgba(22, 34, 48, 0.05);
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand-logo-wrap {
+      width: 86px;
+      height: 86px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .brand-content {
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .badge-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .badge-initiative {
+      background: rgba(20, 169, 224, 0.12);
+      color: var(--cyan-dark);
+      border: 1px solid rgba(20, 169, 224, 0.28);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .badge-free {
+      background: rgba(240, 173, 20, 0.16);
+      color: #9b6b00;
+      border: 1px solid rgba(240, 173, 20, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .brand-banner h1 {
+      margin: 0 0 6px;
+      font-size: 21px;
+      color: var(--text);
+    }
+
+    .brand-banner h1 span {
+      color: var(--burgundy);
+    }
+
+    .initiative-text {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+
+    /* شبكة التطبيق الرئيسية */
+    .app {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 800px) {
+      .app { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 6px 24px rgba(22, 34, 48, 0.05);
+    }
+
+    .panel-title {
+      margin: 0 0 4px;
+      font-size: 17px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .panel-title::before {
+      content: "";
+      width: 5px;
+      height: 18px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, var(--cyan), var(--burgundy), var(--gold));
+      display: inline-block;
+    }
+
+    .subtitle {
+      margin: 0 0 18px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 520px) {
+      .tabs { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .tab-btn {
+      padding: 10px 8px;
+      border: 1px solid var(--border);
+      background: #f8fbfe;
+      color: var(--text);
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: bold;
+      transition: 0.15s;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--cyan);
+    }
+
+    .tab-btn.active {
+      background: var(--cyan);
+      color: #fff;
+      border-color: var(--cyan);
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd9e6;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13.5px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(20, 169, 224, 0.14);
+    }
+
+    textarea {
+      min-height: 78px;
+      resize: vertical;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 520px) {
+      .row-2 { grid-template-columns: 1fr; }
+    }
+
+    .color-picker-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .swatches {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .swatch-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 0 1px #cbd9e6;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.12s;
+    }
+
+    .swatch-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .note {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 5px;
+      line-height: 1.5;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 16px 0;
+    }
+
+    .btn-clear {
+      background: #fff5f7;
+      color: var(--burgundy);
+      border: 1px solid rgba(156, 21, 59, 0.25);
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .btn-clear:hover {
+      background: rgba(156, 21, 59, 0.08);
+    }
+
+    .preview-box {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    #qrCanvas {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin: 10px 0 12px;
+      min-height: 315px;
+      width: 100%;
+    }
+
+    .payload-box {
+      width: 100%;
+      background: #f8fbfe;
+      border: 1px dashed #b8cce0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+      direction: ltr;
+      text-align: left;
+      word-break: break-all;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .copy-bar {
+      width: 100%;
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 12px;
+    }
+
+    .btn-copy {
+      background: #f1f6fa;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn-copy:hover {
+      border-color: var(--cyan);
+      color: var(--cyan-dark);
+    }
+
+    .actions {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .action-btn {
+      padding: 11px 14px;
+      border: none;
+      border-radius: 10px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .btn-svg {
+      background: var(--cyan-dark);
+    }
+    .btn-svg:hover {
+      background: var(--cyan);
+    }
+
+    .btn-png {
+      background: var(--burgundy);
+    }
+    .btn-png:hover {
+      opacity: 0.92;
+    }
+
+    .hidden { display: none; }
+
+    footer {
+      max-width: 960px;
+      width: 100%;
+      margin: 22px auto 0;
+      padding: 15px 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-bottom: 4px solid var(--gold);
+      border-radius: 16px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.9;
+      box-shadow: 0 6px 20px rgba(22, 34, 48, 0.04);
+    }
+
+    footer a {
+      color: var(--burgundy);
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    footer a:hover {
+      color: var(--cyan-dark);
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- مقدمة المبادرة وهوية الشعار في الأعلى -->
+    <section class="brand-banner">
+      <div class="brand-logo-wrap">
+        <img id="brandLogoImg" src="" alt="شعار يمن جرافيكس" />
+      </div>
+
+      <div class="brand-content">
+        <div class="badge-row">
+          <span class="badge-initiative">مبادرة يمن جرافيكس لعملائنا</span>
+          <span class="badge-free">باركود ثابت ومجاني بالكامل</span>
+        </div>
+        <h1>أداة إنشاء QR Code المباشر — <span>يمن جرافيكس</span></h1>
+        <p class="initiative-text">
+          مبادرة مجانية أطلقناها لعملائنا لإنشاء أكواد QR ثابتة ومباشرة دون أي روابط وسيطة أو اشتراكات تجريبية تتوقف فجأة؛ وذلك لمنع تكرار الأخطاء والمشاكل التي قد توقف المطبوعات والدعايات بعد نشرها، وضمان بقاء الكود يعمل بثبات وموثوقية.
+        </p>
+      </div>
+    </section>
+
+    <div class="app">
+      <!-- لوحة الإدخال والإعدادات -->
+      <div class="panel">
+        <h2 class="panel-title">إعدادات الكود والمحتوى</h2>
+        <p class="subtitle">اختر نوع الاستخدام، أدخل البيانات، وخصّص الشكل قبل التحميل</p>
+
+        <div class="tabs">
+          <button type="button" class="tab-btn active" data-type="url" onclick="switchType('url', this)">رابط</button>
+          <button type="button" class="tab-btn" data-type="tel" onclick="switchType('tel', this)">اتصال</button>
+          <button type="button" class="tab-btn" data-type="whatsapp" onclick="switchType('whatsapp', this)">واتساب</button>
+          <button type="button" class="tab-btn" data-type="text" onclick="switchType('text', this)">أي قراءة</button>
+        </div>
+
+        <!-- 1. رابط -->
+        <div id="form-url" class="type-form">
+          <div class="field">
+            <label for="urlInput">الرابط (URL)</label>
+            <input type="text" id="urlInput" dir="ltr" value="https://www.facebook.com/ymn.des" oninput="updateQR()" placeholder="https://www.facebook.com/ymn.des" />
+            <div class="note">إذا كتبت الرابط بدون https:// سيتم إضافتها تلقائياً.</div>
+          </div>
+        </div>
+
+        <!-- 2. اتصال -->
+        <div id="form-tel" class="type-form hidden">
+          <div class="field">
+            <label for="telInput">رقم الهاتف مع رمز الدولة</label>
+            <input type="tel" id="telInput" dir="ltr" oninput="updateQR()" placeholder="+967770000000" />
+            <div class="note">مثال: +967771234567 — يفتح شاشة الاتصال مباشرة عند المسح.</div>
+          </div>
+        </div>
+
+        <!-- 3. واتساب -->
+        <div id="form-whatsapp" class="type-form hidden">
+          <div class="field">
+            <label for="waPhoneInput">رقم الواتساب مع رمز الدولة</label>
+            <input type="tel" id="waPhoneInput" dir="ltr" oninput="updateQR()" placeholder="967770000000" />
+            <div class="note">اكتب الرقم الدولي بدون أصفار بادئة أو علامة + (مثال: 967771234567).</div>
+          </div>
+          <div class="field">
+            <label for="waMsgInput">رسالة جاهزة (اختياري)</label>
+            <textarea id="waMsgInput" oninput="updateQR()" placeholder="مرحباً، أود الاستفسار عن خدماتكم..."></textarea>
+          </div>
+        </div>
+
+        <!-- 4. أي قراءة / نص -->
+        <div id="form-text" class="type-form hidden">
+          <div class="field">
+            <label for="textInput">النص أو المحتوى المطلوب قراءته</label>
+            <textarea id="textInput" oninput="updateQR()" placeholder="اكتب أي نص، كود، عنوان، أو معلومة ليظهر كما هو عند المسح..."></textarea>
+          </div>
+        </div>
+
+        <hr class="divider" />
+
+        <!-- تخصيص الشكل والشعار -->
+        <div class="row-2">
+          <div class="field">
+            <label for="dotsStyle">شكل نقاط الكود</label>
+            <select id="dotsStyle" onchange="updateQR()">
+              <option value="rounded" selected>مقوّس (Rounded)</option>
+              <option value="square">مربع كلاسيكي (Square)</option>
+              <option value="dots">نقاط دائرية (Dots)</option>
+              <option value="classy-rounded">انسيابي (Classy Rounded)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="cornersStyle">شكل الزوايا الثلاث</label>
+            <select id="cornersStyle" onchange="updateQR()">
+              <option value="extra-rounded" selected>دائري/مقوّس جداً</option>
+              <option value="square">مربع</option>
+              <option value="dot">نقطة</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="colorInput">لون الكود</label>
+            <div class="color-picker-wrap">
+              <input type="color" id="colorInput" value="#000000" onchange="updateQR()" style="width: 100%; height: 40px; padding: 2px; border-radius: 8px; border: 1px solid #cbd9e6;" />
+            </div>
+            <div class="swatches" title="ألوان سريعة من الهوية">
+              <button type="button" class="swatch-btn" style="background:#000000" onclick="setColor('#000000')" title="أسود"></button>
+              <button type="button" class="swatch-btn" style="background:#14a9e0" onclick="setColor('#14a9e0')" title="أزرق يمن جرافيكس"></button>
+              <button type="button" class="swatch-btn" style="background:#9c153b" onclick="setColor('#9c153b')" title="عنابي"></button>
+              <button type="button" class="swatch-btn" style="background:#cf9106" onclick="setColor('#cf9106')" title="ذهبي"></button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="logoInput">شعار في المنتصف (اختياري)</label>
+            <input type="file" id="logoInput" accept="image/*" />
+            <div class="note">يُرفع مستوى تصحيح الخطأ تلقائياً لضمان وضوح القراءة.</div>
+          </div>
+        </div>
+
+        <div class="field" style="margin-bottom: 0;">
+          <button type="button" class="btn-clear" onclick="clearLogo()">إزالة الشعار من الكود</button>
+        </div>
+      </div>
+
+      <!-- لوحة المعاينة والتحميل -->
+      <div class="panel preview-box">
+        <div style="width: 100%;">
+          <h2 class="panel-title" style="justify-content: center;">المعاينة الفورية</h2>
+          <div id="qrCanvas"></div>
+          <div class="payload-box" id="payloadPreview"></div>
+          <div class="copy-bar">
+            <button type="button" class="btn-copy" id="copyBtn" onclick="copyPayload()">نسخ المحتوى المشفّر</button>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="action-btn btn-svg" onclick="downloadQR('svg')">تحميل SVG (فيكتور)</button>
+          <button type="button" class="action-btn btn-png" onclick="downloadQR('png')">تحميل PNG (2400px)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    هذا التطبيق من تصميم :
+    <a href="https://www.facebook.com/ymn.des" target="_blank" rel="noopener noreferrer">يمن جرافيكس للتصميم والاعلان</a>
+    <br />
+    تصميم
+    <a href="https://www.facebook.com/sufian.albeal" target="_blank" rel="noopener noreferrer">م.سفيان البيل</a>
+  </footer>
+
+  <script src="https://unpkg.com/qr-code-styling@1.6.0/lib/qr-code-styling.js"></script>
+  <script>
+    const brandLogoEl = document.getElementById('brandLogoImg');
+    brandLogoEl.onerror = function () {
+      this.style.display = 'none';
+    };
+    brandLogoEl.src = 'logo.png';
+
+    let currentType = 'url';
+    let currentLogoDataUrl = undefined;
+
+    function buildPayload() {
+      if (currentType === 'url') {
+        let raw = document.getElementById('urlInput').value.trim();
+        if (!raw) return 'https://www.facebook.com/ymn.des';
+        if (!/^https?:\/\//i.test(raw)) {
+          raw = 'https://' + raw;
+        }
+        return raw;
+      }
+
+      if (currentType === 'tel') {
+        const phone = document.getElementById('telInput').value.trim().replace(/[^\d+]/g, '');
+        return phone ? `tel:${phone}` : 'tel:+967770000000';
+      }
+
+      if (currentType === 'whatsapp') {
+        const phone = document.getElementById('waPhoneInput').value.trim().replace(/\D/g, '');
+        const msg = document.getElementById('waMsgInput').value;
+        const base = phone ? `https://wa.me/${phone}` : 'https://wa.me/';
+        return msg.trim() ? `${base}?text=${encodeURIComponent(msg)}` : base;
+      }
+
+      const txt = document.getElementById('textInput').value;
+      return txt.trim() ? txt : 'نص تجريبي للقراءة المباشرة';
+    }
+
+    function getOptions(width, height, type) {
+      const payload = buildPayload();
+      const dotsType = document.getElementById('dotsStyle').value;
+      const cornersType = document.getElementById('cornersStyle').value;
+      const mainColor = document.getElementById('colorInput').value || '#000000';
+      const hasLogo = Boolean(currentLogoDataUrl);
+
+      return {
+        width,
+        height,
+        type,
+        data: payload,
+        image: currentLogoDataUrl || undefined,
+        qrOptions: {
+          errorCorrectionLevel: hasLogo ? 'H' : 'M'
+        },
+        dotsOptions: {
+          color: mainColor,
+          type: dotsType
+        },
+        cornersSquareOptions: {
+          color: mainColor,
+          type: cornersType
+        },
+        cornersDotOptions: {
+          color: mainColor,
+          type: cornersType === 'square' ? 'square' : 'dot'
+        },
+        backgroundOptions: {
+          color: '#ffffff'
+        },
+        imageOptions: {
+          crossOrigin: 'anonymous',
+          margin: Math.round(width * 0.02),
+          imageSize: 0.24
+        }
+      };
+    }
+
+    const qrCode = new QRCodeStyling(getOptions(280, 280, 'svg'));
+    qrCode.append(document.getElementById('qrCanvas'));
+    document.getElementById('payloadPreview').textContent = buildPayload();
+
+    function switchType(type, btnEl) {
+      currentType = type;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+
+      document.querySelectorAll('.type-form').forEach(f => f.classList.add('hidden'));
+      document.getElementById(`form-${type}`).classList.remove('hidden');
+      updateQR();
+    }
+
+    function setColor(hexColor) {
+      document.getElementById('colorInput').value = hexColor;
+      updateQR();
+    }
+
+    function updateQR() {
+      const payload = buildPayload();
+      document.getElementById('payloadPreview').textContent = payload;
+      qrCode.update(getOptions(280, 280, 'svg'));
+    }
+
+    function copyPayload() {
+      const text = document.getElementById('payloadPreview').textContent;
+      const btn = document.getElementById('copyBtn');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          const oldText = btn.textContent;
+          btn.textContent = 'تم النسخ ✓';
+          setTimeout(() => { btn.textContent = oldText; }, 1600);
+        });
+      }
+    }
+
+    document.getElementById('logoInput').addEventListener('change', function (e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        currentLogoDataUrl = ev.target.result;
+        updateQR();
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function clearLogo() {
+      currentLogoDataUrl = undefined;
+      document.getElementById('logoInput').value = '';
+      updateQR();
+    }
+
+    function downloadQR(ext) {
+      const size = ext === 'png' ? 2400 : 600;
+      const renderType = ext === 'png' ? 'canvas' : 'svg';
+      const exporter = new QRCodeStyling(getOptions(size, size, renderType));
+      exporter.download({
+        name: `ymn-graphics-qr-${currentType}-${ext === 'png' ? '2400px' : 'vector'}`,
+        extension: ext
+      });
+    }
+  </script>
+</body>
+</html>
